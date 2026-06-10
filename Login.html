@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENG_CORE - Sign In</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-8 space-y-6">
+
+        <!-- BRAND LOGO HEADER -->
+        <div class="text-center space-y-2">
+            <div class="h-10 w-10 rounded-xl bg-blue-600 flex items-center justify-center font-bold text-white text-lg mx-auto shadow-lg shadow-blue-600/20">Σ</div>
+            <h1 class="text-xl font-bold text-white">Access Engineering Console</h1>
+            <p class="text-xs text-slate-400">Provide secure system credentials to sign into your registry hub.</p>
+        </div>
+
+        <!-- ENTRY FORM -->
+        <form class="space-y-4">
+            <div>
+                <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Registered Identity Email</label>
+                <input type="email" autocomplete="username" placeholder="name@domain.com" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition">
+            </div>
+
+            <div>
+                <div class="flex items-center justify-between mb-1.5">
+                    <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Access Token / Password</label>
+                    <a href="#" class="text-[11px] text-blue-400 hover:underline">Reset Token?</a>
+                </div>
+                <input type="password" autocomplete="current-password" placeholder="••••••••" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition">
+            </div>
+
+            <div class="flex items-center">
+                <input id="remember" type="checkbox" class="h-4 w-4 rounded bg-slate-950 border-slate-800 text-blue-600 focus:ring-0 focus:ring-offset-0 cursor-pointer">
+                <label for="remember" class="ml-2 text-xs text-slate-400 cursor-pointer select-none">Maintain terminal session link</label>
+            </div>
+
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white py-2.5 rounded-xl text-sm font-semibold transition shadow-lg shadow-blue-600/10 pt-2">
+                Authorize Profile Link
+            </button>
+        </form>
+
+        <!-- REDIRECT FOOTER -->
+        <div class="text-center pt-4 border-t border-slate-800/60">
+            <p class="text-xs text-slate-400">Unregistered Engineering Agent? <a href="#" class="text-blue-400 hover:underline font-medium">Create Core Account</a></p>
+        </div>
+
+    </div>
+
+</body>
+</html>

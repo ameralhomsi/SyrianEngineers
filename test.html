@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineer Platform - Data Portal</title>
+    <!-- Tailwind CSS for modern utility styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex">
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="w-64 bg-slate-900 border-r border-slate-800 flex flex-col justify-between hidden md:flex">
+        <div class="p-6">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="h-8 w-8 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-white">Σ</div>
+                <span class="font-bold text-lg tracking-wider text-white">ENG_CORE</span>
+            </div>
+
+            <nav class="space-y-1">
+                <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3 px-3">Public Website</p>
+                <a href="#" class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition">News & Events</a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition">About & Sponsors</a>
+
+                <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-6 mb-3 px-3">Data Console</p>
+                <a href="#" class="flex items-center gap-3 px-3 py-2 text-sm font-medium bg-blue-600/10 text-blue-400 rounded-lg border border-blue-500/20">Personal Profile</a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition">Certificates Ledger</a>
+            </nav>
+        </div>
+
+        <div class="p-4 border-t border-slate-800 flex items-center gap-3">
+            <div class="h-9 w-9 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center font-semibold text-sm text-blue-400">JD</div>
+            <div>
+                <p class="text-xs font-medium text-white">John Doe, P.E.</p>
+                <p class="text-[10px] text-slate-500">ID: #8824-ENG</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN PLATFORM CONTENT -->
+    <main class="flex-1 flex flex-col min-w-0 overflow-y-auto">
+
+        <!-- TOP APP BAR -->
+        <header class="h-16 border-b border-slate-800 bg-slate-900/50 backdrop-blur flex items-center justify-between px-6 sticky top-0 z-10">
+            <h1 class="text-md font-semibold text-white">Engineering Data Console</h1>
+            <div class="flex items-center gap-4">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Systems Operational
+                </span>
+            </div>
+        </header>
+
+        <!-- DASHBOARD BODY -->
+        <div class="p-6 max-w-5xl w-full mx-auto space-y-8">
+
+            <!-- STEPPING PROGRESS TRACKER -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl flex items-center gap-4">
+                    <div class="h-10 w-10 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center justify-center font-bold">✓</div>
+                    <div>
+                        <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Step 1</p>
+                        <p class="text-sm font-semibold text-white">Personal Data</p>
+                    </div>
+                </div>
+                <div class="bg-slate-900 border border-blue-500/30 p-4 rounded-xl flex items-center gap-4 shadow-[0_0_15px_rgba(59,130,246,0.1)]">
+                    <div class="h-10 w-10 rounded-lg bg-blue-500/20 text-blue-400 border border-blue-500/40 flex items-center justify-center font-bold">02</div>
+                    <div>
+                        <p class="text-xs text-blue-400 font-medium uppercase tracking-wider">Step 2</p>
+                        <p class="text-sm font-semibold text-white">Engineering Profile</p>
+                    </div>
+                </div>
+                <div class="bg-slate-900/50 border border-slate-800/60 p-4 rounded-xl flex items-center gap-4 opacity-60">
+                    <div class="h-10 w-10 rounded-lg bg-slate-800 text-slate-500 flex items-center justify-center font-bold">03</div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-medium uppercase tracking-wider">Step 3</p>
+                        <p class="text-sm font-semibold text-white">Verify Certificates</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CORE DATA ENTRY FORM SECTION -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+                <div class="p-6 border-b border-slate-800 bg-slate-900/50">
+                    <h2 class="text-lg font-semibold text-white">Professional Profile & Personal Data</h2>
+                    <p class="text-xs text-slate-400 mt-1">Please ensure your registry credentials match your state board specifications.</p>
+                </div>
+
+                <form class="p-6 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Full Legal Name</label>
+                            <input type="text" value="John Doe" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Engineering Discipline</label>
+                            <select class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition">
+                                <option>Structural Engineering</option>
+                                <option>Civil Engineering</option>
+                                <option>Mechanical Engineering</option>
+                                <option>Electrical & Software Systems</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">National Registry License ID</label>
+                            <input type="text" placeholder="e.g., PE-992384-X" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Primary Contact Email</label>
+                            <input type="email" value="j.doe@engineering.org" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-400 cursor-not-allowed bg-slate-900/40" disabled>
+                        </div>
+                    </div>
+
+                    <!-- CERTIFICATE UPLOAD AND MANAGEMENT COMPONENT -->
+                    <div class="pt-4 border-t border-slate-800">
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Accredited Engineering Certificates</label>
+
+                        <!-- Upload Slot -->
+                        <div class="border-2 border-dashed border-slate-800 hover:border-slate-700 bg-slate-950/50 rounded-xl p-6 text-center cursor-pointer group transition mb-4">
+                            <span class="text-xl inline-block mb-1 group-hover:transform group-hover:-translate-y-0.5 transition">⭱</span>
+                            <p class="text-sm font-medium text-slate-300">Upload Certificate PDF/Image</p>
+                            <p class="text-xs text-slate-500 mt-1">ISO, NCEES, or university verification records up to 15MB</p>
+                        </div>
+
+                        <!-- Mini Repository Table -->
+                        <div class="border border-slate-800 bg-slate-950 rounded-xl divide-y divide-slate-800 overflow-hidden">
+                            <div class="p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm">
+                                <div class="flex items-center gap-3">
+                                    <div class="h-8 w-8 bg-blue-500/10 border border-blue-500/20 text-blue-400 rounded flex items-center justify-center font-bold text-xs">PDF</div>
+                                    <div>
+                                        <p class="font-medium text-slate-200">NCEES_Record_Verified.pdf</p>
+                                        <p class="text-xs text-slate-500">Issued: Jan 2025 • Expires: Dec 2029</p>
+                                    </div>
+                                </div>
+                                <span class="self-start sm:self-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Active / Valid</span>
+                            </div>
+                            <div class="p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm">
+                                <div class="flex items-center gap-3">
+                                    <div class="h-8 w-8 bg-amber-500/10 border border-amber-500/20 text-amber-400 rounded flex items-center justify-center font-bold text-xs">IMG</div>
+                                    <div>
+                                        <p class="font-medium text-slate-200">Structural_Prac_License_L2.png</p>
+                                        <p class="text-xs text-slate-500">Uploaded: Mar 2026 • Status Pending Manual Review</p>
+                                    </div>
+                                </div>
+                                <span class="self-start sm:self-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20">Pending Verification</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SUBMIT ACTIONS -->
+                    <div class="pt-4 border-t border-slate-800 flex items-center justify-end gap-3">
+                        <button type="button" class="px-4 py-2 text-sm font-medium text-slate-400 hover:text-white transition">Save Progress</button>
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white px-5 py-2 rounded-xl text-sm font-medium transition shadow-lg shadow-blue-600/10">Next Strategy Step →</button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

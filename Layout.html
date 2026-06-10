@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineering Platform - Base Shell</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Smooth hardware-accelerated transitions for the mobile sliding menu drawer */
+        .menu-drawer {
+            transform: translateX(-100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+            .menu-drawer.open {
+                transform: translateX(0);
+            }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col">
+
+    <!-- GLOBAL RESPONSIVE TOP NAV BAR -->
+    <header class="border-b border-slate-900 bg-slate-950/80 backdrop-blur sticky top-0 z-40 w-full">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+
+            <!-- LEFT SENDER: LOGO & TRIGGER -->
+            <div class="flex items-center gap-3">
+                <!-- Mobile Menu Button (Hidden on Desktop) -->
+                <button id="menu-open-btn" type="button" aria-label="Open Navigation Menu" class="p-2 -ml-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-900 focus:outline-none md:hidden transition">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                    </svg>
+                </button>
+
+                <!-- Platform Identity Logo -->
+                <div class="flex items-center gap-2">
+                    <div class="h-8 w-8 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-white shadow-md shadow-blue-600/10">Σ</div>
+                    <span class="font-bold text-base sm:text-lg tracking-wider text-white">ENG_CORE</span>
+                </div>
+            </div>
+
+            <!-- DESKTOP NAVIGATION LINKS (Hidden on Mobile) -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-400">
+                <!-- Simply swap the active state text-blue-400 helper across view layers -->
+                <a href="news.html" class="text-blue-400 transition">News</a>
+                <a href="events.html" class="hover:text-white transition">Events</a>
+                <a href="about.html" class="hover:text-white transition">About</a>
+                <a href="sponsors.html" class="hover:text-white transition">Sponsors</a>
+                <a href="contact.html" class="hover:text-white transition">Contact Us</a>
+            </nav>
+
+            <!-- RIGHT CONTROL ACTION NODE -->
+            <div class="flex items-center gap-3">
+                <a href="login.html" class="text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition px-2 py-1">Sign In</a>
+                <a href="register.html" class="bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition shadow-lg shadow-blue-600/10 whitespace-nowrap">
+                    Join Console
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE OVERLAY NAVIGATION DRAWER LAYER -->
+    <div id="menu-drawer-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300 md:hidden"></div>
+
+    <aside id="menu-drawer" class="fixed top-0 bottom-0 left-0 w-72 max-w-[80vw] bg-slate-900 border-r border-slate-800 z-50 menu-drawer flex flex-col justify-between md:hidden">
+        <div class="p-6">
+            <!-- Drawer Brand & Close Action Trigger -->
+            <div class="flex items-center justify-between mb-8">
+                <div class="flex items-center gap-2">
+                    <div class="h-7 w-7 rounded-md bg-blue-600 flex items-center justify-center font-bold text-white text-sm">Σ</div>
+                    <span class="font-bold text-md text-white tracking-wide">ENG_CORE</span>
+                </div>
+                <button id="menu-close-btn" type="button" aria-label="Close Navigation Menu" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none transition">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation Routing Nodes -->
+            <nav class="space-y-1.5">
+                <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-3 px-3">Public Portal Directory</p>
+                <a href="news.html" class="flex items-center px-3 py-2.5 text-sm font-medium rounded-xl bg-blue-600/10 text-blue-400 border border-blue-500/10">News & Alerts</a>
+                <a href="events.html" class="flex items-center px-3 py-2.5 text-sm font-medium text-slate-400 hover:text-white rounded-xl hover:bg-slate-800/60 transition">Scheduled Events</a>
+                <a href="about.html" class="flex items-center px-3 py-2.5 text-sm font-medium text-slate-400 hover:text-white rounded-xl hover:bg-slate-800/60 transition">About System</a>
+                <a href="sponsors.html" class="flex items-center px-3 py-2.5 text-sm font-medium text-slate-400 hover:text-white rounded-xl hover:bg-slate-800/60 transition">Sponsors Ledger</a>
+                <a href="contact.html" class="flex items-center px-3 py-2.5 text-sm font-medium text-slate-400 hover:text-white rounded-xl hover:bg-slate-800/60 transition">Contact Support</a>
+            </nav>
+        </div>
+
+        <!-- Terminal Status Footer -->
+        <div class="p-4 border-t border-slate-800 bg-slate-950/40 flex items-center justify-between text-[11px] font-mono text-slate-500">
+            <span>NODE_ID: QA_DOHA_01</span>
+            <span class="text-emerald-500">ONLINE</span>
+        </div>
+    </aside>
+
+    <!-- UNIQUE VIEWS TARGET AREA -->
+    <!-- Content automatically scales, columns stack seamlessly on mobile and lock into grid frameworks past md rules -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+        <!-- Placeholder structural grid indicating layout integrity (Replace this block with page views) -->
+        <div class="border-2 border-dashed border-slate-800 rounded-2xl h-96 flex items-center justify-center text-slate-500 text-sm font-mono p-4 text-center">
+            [Page view layout target space — code adapts to mobile orientation automatically]
+        </div>
+
+    </main>
+
+    <!-- COMPACT REGIONAL FOOTER -->
+    <footer class="border-t border-slate-900 bg-slate-950 py-6 text-center text-xs text-slate-500 font-medium">
+        &copy; 2026 ENG_CORE Engineering Platform. All rights reserved.
+    </footer>
+
+    <!-- INTERACTION SCRIPTS FOR TRANSITION CONTROLS -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const openBtn = document.getElementById("menu-open-btn");
+            const closeBtn = document.getElementById("menu-close-btn");
+            const drawer = document.getElementById("menu-drawer");
+            const backdrop = document.getElementById("menu-drawer-backdrop");
+
+            function openDrawer() {
+                backdrop.classList.remove("hidden");
+                // Allow browser drawing cycle before animating class opacity values
+                setTimeout(() => {
+                    backdrop.classList.add("opacity-100");
+                    drawer.classList.add("open");
+                }, 10);
+            }
+
+            function closeDrawer() {
+                backdrop.classList.remove("opacity-100");
+                drawer.classList.remove("open");
+                setTimeout(() => {
+                    backdrop.classList.add("hidden");
+                }, 300); // Matches the standard transition timing parameter safely
+            }
+
+            openBtn.addEventListener("click", openDrawer);
+            closeBtn.addEventListener("click", closeDrawer);
+            backdrop.addEventListener("click", closeDrawer);
+        });
+    </script>
+
+</body>
+</html>

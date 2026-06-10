@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Console - Engineering Registry Documents</title>
+    <!-- Your local css copy -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container" style="padding-top: 2rem; padding-bottom: 2rem;">
+        
+        <!-- MOBILE-FIRST PROGRESS TRACKER MAP -->
+        <div class="grid-steps" style="margin-bottom: 1.5rem;">
+            
+            <!-- Step 1 -->
+            <div class="card" style="padding: 0.75rem 1rem; display: flex; align-items: center; gap: 0.75rem; opacity: 0.6;">
+                <div style="height: 1.5rem; width: 1.5rem; border-radius: 50%; background: rgba(16,185,129,0.1); color: #10b981; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold;">✓</div>
+                <div>
+                    <p style="font-size: 9px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin: 0;">Step 1</p>
+                    <p style="font-size: 12px; font-weight: bold; margin: 0;">Identity & Profile</p>
+                </div>
+            </div>
+
+            <!-- Step 2 (Active Node) -->
+            <div class="card" style="padding: 0.75rem 1rem; display: flex; align-items: center; gap: 0.75rem; border-color: var(--primary);">
+                <div style="height: 1.5rem; width: 1.5rem; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold;">02</div>
+                <div>
+                    <p style="font-size: 9px; color: var(--primary); text-transform: uppercase; font-weight: bold; margin: 0;">Step 2</p>
+                    <p style="font-size: 12px; font-weight: 900; margin: 0;">Document Repository</p>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="card" style="padding: 0.75rem 1rem; display: flex; align-items: center; gap: 0.75rem; opacity: 0.3;">
+                <div style="height: 1.5rem; width: 1.5rem; border-radius: 50%; background: var(--border-color); color: var(--text-muted); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold;">03</div>
+                <div>
+                    <p style="font-size: 9px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; margin: 0;">Step 3</p>
+                    <p style="font-size: 12px; font-weight: bold; margin: 0;">System Validation</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- REPOSITORY HEADER INFO PANEL -->
+        <div class="card" style="margin-bottom: 1.5rem;">
+            <h2 style="font-size: 1.125rem; font-weight: bold; display: flex; align-items: center; gap: 0.5rem;">
+                <span>🗂️</span> Registry Document Verification Node
+            </h2>
+            <p style="font-size: 12px; color: var(--text-muted); mt-1; margin-top: 0.25rem;">
+                Please upload explicit digital copies or PDF scans. Files are stored securely and encrypted in compliance with registration auditing criteria.
+            </p>
+        </div>
+
+        <!-- REPOSITORY UPLOAD FORMS MAP -->
+        <form style="display: flex; flex-direction: column; gap: 1.5rem;">
+            
+            <div class="card" style="display: flex; flex-direction: column; gap: 2rem;">
+                
+                <!-- SECTION 1: CIVIL CREDENTIALS -->
+                <div>
+                    <h3 style="font-size: 11px; font-weight: bold; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1rem;">1. Primary Civil Identification</h3>
+                    
+                    <div class="grid-docs">
+                        
+                        <!-- Personal Photo Upload Container -->
+                        <div class="card" style="padding: 1rem; background: rgba(0,0,0,0.01);">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+                                <span style="font-size: 12px; font-weight: bold;">Personal Photo</span>
+                                <span class="status-badge status-required">Required</span>
+                            </div>
+                            <label class="upload-zone">
+                                <input type="file" accept="image/*" style="display: none;" onchange="updateFileStatus(this)">
+                                <span style="font-size: 1.5rem; display: block;">📷</span>
+                                <p class="file-label" style="font-size: 12px; font-weight: 500; margin-top: 0.25rem;">Upload Passport-size Image</p>
+                                <p style="font-size: 10px; color: var(--text-muted); margin: 0;">JPEG or PNG format up to 5MB</p>
+                            </label>
+                        </div>
+
+                        <!-- Qatar ID Upload Container -->
+                        <div class="card" style="padding: 1rem; background: rgba(0,0,0,0.01);">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+                                <span style="font-size: 12px; font-weight: bold;">Qatar ID (QID)</span>
+                                <span class="status-badge status-required">Required</span>
+                            </div>
+                            <label class="upload-zone">
+                                <input type="file" accept="image/*,application/pdf" style="display: none;" onchange="updateFileStatus(this)">
+                                <span style="font-size: 1.5rem; display: block;">🪪</span>
+                                <p class="file-label" style="font-size: 12px; font-weight: 500; margin-top: 0.25rem;">Upload QID (Front & Back)</p>
+                                <p style="font-size: 10px; color: var(--text-muted); margin: 0;">PDF or unified image copy up to 10MB</p>
+                            </label>
+                        </div>
+
+                        <!-- Passport Page Upload Container -->
+                        <div class="card md-span-2" style="padding: 1rem; background: rgba(0,0,0,0.01);">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+                                <span style="font-size: 12px; font-weight: bold;">Passport Document Copy</span>
+                                <span class="status-badge status-required">Required</span>
+                            </div>
+                            <label class="upload-zone" style="padding: 2rem 1.5rem;">
+                                <input type="file" accept="image/*,application/pdf" style="display: none;" onchange="updateFileStatus(this)">
+                                <span style="font-size: 1.5rem; display: block;">✈️</span>
+                                <p class="file-label" style="font-size: 12px; font-weight: 500; margin-top: 0.25rem;">Upload Info Page Scan</p>
+                                <p style="font-size: 10px; color: var(--text-muted); margin: 0;">Ensure information fields and photo resolution remain completely legible</p>
+                            </label>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- SECTION 2: PROFESSIONAL ACCREDITATIONS -->
+                <div>
+                    <h3 style="font-size: 11px; font-weight: bold; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1rem;">2. Professional Engineering Accreditation</h3>
+                    
+                    <div class="grid-docs">
+                        
+                        <!-- UPDA Certificate Upload Container -->
+                        <div class="card" style="padding: 1rem; background: rgba(0,0,0,0.01);">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+                                <span style="font-size: 12px; font-weight: bold;">UPDA / MMUP Certificate</span>
+                                <span class="status-badge status-success">Highly Recommended</span>
+                            </div>
+                            <label class="upload-zone">
+                                <input type="file" accept="image/*,application/pdf" style="display: none;" onchange="updateFileStatus(this)">
+                                <span style="font-size: 1.5rem; display: block;">📜</span>
+                                <p class="file-label" style="font-size: 12px; font-weight: 500; margin-top: 0.25rem;">Upload MME/UPDA Registry Copy</p>
+                                <p style="font-size: 10px; color: var(--text-muted); margin: 0;">PDF format verified up to 10MB</p>
+                            </label>
+                        </div>
+
+                        <!-- Syrian Association Upload Container -->
+                        <div class="card" style="padding: 1rem; background: rgba(0,0,0,0.01);">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+                                <span style="font-size: 12px; font-weight: bold;">Syrian Order of Engineers Card</span>
+                                <span class="status-badge" style="background: var(--bg-accent); color: var(--text-muted);">Optional</span>
+                            </div>
+                            <label class="upload-zone">
+                                <input type="file" accept="image/*,application/pdf" style="display: none;" onchange="updateFileStatus(this)">
+                                <span style="font-size: 1.5rem; display: block;">💳</span>
+                                <p class="file-label" style="font-size: 12px; font-weight: 500; margin-top: 0.25rem;">Upload Syndicate Card Record</p>
+                                <p style="font-size: 10px; color: var(--text-muted); margin: 0;">Front/Back validation document match</p>
+                            </label>
+                        </div>
+
+                        <!-- Bachelor Degree Upload Container -->
+                        <div class="card" style="padding: 1rem; background: rgba(0,0,0,0.01);">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+                                <span style="font-size: 12px; font-weight: bold;">Bachelor Degree Certificate</span>
+                                <span class="status-badge status-required">Required</span>
+                            </div>
+                            <label class="upload-zone">
+                                <input type="file" accept="image/*,application/pdf" style="display: none;" onchange="updateFileStatus(this)">
+                                <span style="font-size: 1.5rem; display: block;">🎓</span>
+                                <p class="file-label" style="font-size: 12px; font-weight: 500; margin-top: 0.25rem;">Upload Graduation Degree Scan</p>
+                                <p style="font-size: 10px; color: var(--text-muted); margin: 0;">Must include official university seals</p>
+                            </label>
+                        </div>
+
+                        <!-- Other Certificates Upload Container -->
+                        <div class="card" style="padding: 1rem; background: rgba(0,0,0,0.01);">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+                                <span style="font-size: 12px; font-weight: bold;">Other Supplementary Certificates</span>
+                                <span class="status-badge" style="background: var(--bg-accent); color: var(--text-muted);">Optional</span>
+                            </div>
+                            <label class="upload-zone">
+                                <input type="file" accept="image/*,application/pdf" multiple style="display: none;" onchange="updateFileStatus(this, true)">
+                                <span style="font-size: 1.5rem; display: block;">📁</span>
+                                <p class="file-label" style="font-size: 12px; font-weight: 500; margin-top: 0.25rem;">Upload Extra Accreditation Records</p>
+                                <p style="font-size: 10px; color: var(--text-muted); margin: 0;">ISO, PMP, safety logs (Multiple select)</p>
+                            </label>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ACTION FOOTER CONTROLS NAVIGATION BOARD -->
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: 0.5rem;">
+                <button type="button" class="btn btn-text">← Back to Identity Details</button>
+                <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2rem;">Submit Registry Vault for Audit →</button>
+            </div>
+
+        </form>
+    </main>
+
+    <!-- Connect your external javascript controller file -->
+    <script src="app.js"></script>
+</body>
+</html>

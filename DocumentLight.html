@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Console - Engineering Registry Documents</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- MASTER PROFILE DATA CONTAINER -->
+    <main class="flex-1 p-4 sm:p-6 max-w-4xl mx-auto space-y-6 w-full">
+        
+        <!-- RE-ENGINEERED MOBILE-FIRST PROGRESS TRACKER (LIGHT) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
+            
+            <!-- Step 1 (Completed) -->
+            <div class="bg-white border border-slate-200 p-3 rounded-xl flex items-center gap-3 shadow-sm">
+                <div class="h-6 w-6 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center font-mono text-xs font-bold">✓</div>
+                <div>
+                    <p class="text-[9px] text-slate-400 uppercase tracking-wider font-semibold">Step 1</p>
+                    <p class="text-xs font-bold text-slate-600">Identity & Profile</p>
+                </div>
+            </div>
+
+            <!-- Step 2 (Active Current Node) -->
+            <div class="bg-white border border-blue-500/40 p-3 rounded-xl flex items-center gap-3 shadow-[0_2px_12px_rgba(59,130,246,0.08)] ring-1 ring-blue-500/10">
+                <div class="h-6 w-6 rounded-full bg-blue-600 text-white flex items-center justify-center font-mono text-xs font-bold">02</div>
+                <div>
+                    <p class="text-[9px] text-blue-600 uppercase tracking-wider font-bold">Step 2</p>
+                    <p class="text-xs font-extrabold text-slate-900">Document Repository</p>
+                </div>
+            </div>
+
+            <!-- Step 3 (Pending) -->
+            <div class="bg-slate-100/70 border border-slate-200/60 p-3 rounded-xl flex items-center gap-3 opacity-60">
+                <div class="h-6 w-6 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center font-mono text-xs font-bold">03</div>
+                <div>
+                    <p class="text-[9px] text-slate-400 uppercase tracking-wider font-semibold">Step 3</p>
+                    <p class="text-xs font-bold text-slate-400">System Validation</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- REPOSITORY MANAGEMENT HEADER -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <span>🗂️</span> Registry Document Verification Node
+            </h2>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                Please upload explicit digital copies or PDF scans. Files are stored securely and encrypted in compliance with registration auditing criteria.
+            </p>
+        </div>
+
+        <!-- DOCUMENT SLOTS REPOSITORY GRID -->
+        <form class="space-y-6">
+            
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-6 shadow-sm">
+                
+                <!-- SECTION: PRIMARY IDENTIFICATION -->
+                <div>
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100 pb-2 mb-4">1. Primary Civil Identification</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        
+                        <!-- DOCUMENT: PERSONAL PHOTO -->
+                        <div class="bg-slate-50/50 border border-slate-100 rounded-xl p-4 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-700">Personal Photo</span>
+                                <span class="text-[10px] bg-blue-50 text-blue-600 border border-blue-100 px-2 py-0.5 rounded font-semibold">Required</span>
+                            </div>
+                            <label class="border-2 border-dashed border-slate-200 hover:border-blue-400 bg-white rounded-xl p-4 text-center cursor-pointer block group transition shadow-sm">
+                                <input type="file" accept="image/*" class="hidden" onchange="updateFileStatus(this)">
+                                <span class="text-lg block group-hover:transform group-hover:-translate-y-0.5 transition">📷</span>
+                                <p class="text-xs font-medium text-slate-600 mt-1 file-label">Upload Passport-size Image</p>
+                                <p class="text-[10px] text-slate-400 mt-0.5">JPEG or PNG format up to 5MB</p>
+                            </label>
+                        </div>
+
+                        <!-- DOCUMENT: QATAR ID -->
+                        <div class="bg-slate-50/50 border border-slate-100 rounded-xl p-4 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-700">Qatar ID (QID)</span>
+                                <span class="text-[10px] bg-blue-50 text-blue-600 border border-blue-100 px-2 py-0.5 rounded font-semibold">Required</span>
+                            </div>
+                            <label class="border-2 border-dashed border-slate-200 hover:border-blue-400 bg-white rounded-xl p-4 text-center cursor-pointer block group transition shadow-sm">
+                                <input type="file" accept="image/*,application/pdf" class="hidden" onchange="updateFileStatus(this)">
+                                <span class="text-lg block group-hover:transform group-hover:-translate-y-0.5 transition">🪪</span>
+                                <p class="text-xs font-medium text-slate-600 mt-1 file-label">Upload QID (Front & Back)</p>
+                                <p class="text-[10px] text-slate-400 mt-0.5">PDF or unified image copy up to 10MB</p>
+                            </label>
+                        </div>
+
+                        <!-- DOCUMENT: PASSPORT -->
+                        <div class="bg-slate-50/50 border border-slate-100 rounded-xl p-4 space-y-3 md:col-span-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-700">Passport Document Copy</span>
+                                <span class="text-[10px] bg-blue-50 text-blue-600 border border-blue-100 px-2 py-0.5 rounded font-semibold">Required</span>
+                            </div>
+                            <label class="border-2 border-dashed border-slate-200 hover:border-blue-400 bg-white rounded-xl p-5 text-center cursor-pointer block group transition shadow-sm">
+                                <input type="file" accept="image/*,application/pdf" class="hidden" onchange="updateFileStatus(this)">
+                                <span class="text-lg block group-hover:transform group-hover:-translate-y-0.5 transition">✈️</span>
+                                <p class="text-xs font-medium text-slate-600 mt-1 file-label">Upload Info Page Scan</p>
+                                <p class="text-[10px] text-slate-400 mt-0.5">Ensure information fields and photo resolution remain completely legible</p>
+                            </label>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- SECTION: ENGINEERING CREDENTIALS & LICENSES -->
+                <div>
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100 pb-2 mb-4">2. Professional Engineering Accreditation</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        
+                        <!-- DOCUMENT: UPDA CERTIFICATE -->
+                        <div class="bg-slate-50/50 border border-slate-100 rounded-xl p-4 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-700">UPDA / MMUP Certificate</span>
+                                <span class="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-100 px-2 py-0.5 rounded font-semibold">Highly Recommended</span>
+                            </div>
+                            <label class="border-2 border-dashed border-slate-200 hover:border-emerald-500 bg-white rounded-xl p-4 text-center cursor-pointer block group transition shadow-sm">
+                                <input type="file" accept="image/*,application/pdf" class="hidden" onchange="updateFileStatus(this)">
+                                <span class="text-lg block group-hover:transform group-hover:-translate-y-0.5 transition">📜</span>
+                                <p class="text-xs font-medium text-slate-600 mt-1 file-label">Upload MME/UPDA Registry Copy</p>
+                                <p class="text-[10px] text-slate-400 mt-0.5">PDF format verified up to 10MB</p>
+                            </label>
+                        </div>
+
+                        <!-- DOCUMENT: SYRIAN ASSOCIATION CARD -->
+                        <div class="bg-slate-50/50 border border-slate-100 rounded-xl p-4 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-700">Syrian Order of Engineers Card</span>
+                                <span class="text-[10px] bg-slate-100 text-slate-600 border border-slate-200 px-2 py-0.5 rounded font-semibold">Optional</span>
+                            </div>
+                            <label class="border-2 border-dashed border-slate-200 hover:border-slate-400 bg-white rounded-xl p-4 text-center cursor-pointer block group transition shadow-sm">
+                                <input type="file" accept="image/*,application/pdf" class="hidden" onchange="updateFileStatus(this)">
+                                <span class="text-lg block group-hover:transform group-hover:-translate-y-0.5 transition">💳</span>
+                                <p class="text-xs font-medium text-slate-600 mt-1 file-label">Upload Syndicate Card Record</p>
+                                <p class="text-[10px] text-slate-400 mt-0.5">Front/Back validation document match</p>
+                            </label>
+                        </div>
+
+                        <!-- DOCUMENT: BACHELOR DEGREE CERTIFICATE -->
+                        <div class="bg-slate-50/50 border border-slate-100 rounded-xl p-4 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-700">Bachelor Degree Certificate</span>
+                                <span class="text-[10px] bg-blue-50 text-blue-600 border border-blue-100 px-2 py-0.5 rounded font-semibold">Required</span>
+                            </div>
+                            <label class="border-2 border-dashed border-slate-200 hover:border-blue-400 bg-white rounded-xl p-4 text-center cursor-pointer block group transition shadow-sm">
+                                <input type="file" accept="image/*,application/pdf" class="hidden" onchange="updateFileStatus(this)">
+                                <span class="text-lg block group-hover:transform group-hover:-translate-y-0.5 transition">🎓</span>
+                                <p class="text-xs font-medium text-slate-600 mt-1 file-label">Upload Graduation Degree Scan</p>
+                                <p class="text-[10px] text-slate-400 mt-0.5">Must include official university seals</p>
+                            </label>
+                        </div>
+
+                        <!-- DOCUMENT: OTHER CERTIFICATES -->
+                        <div class="bg-slate-50/50 border border-slate-100 rounded-xl p-4 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-700">Other Supplementary Certificates</span>
+                                <span class="text-[10px] bg-slate-100 text-slate-600 border border-slate-200 px-2 py-0.5 rounded font-semibold">Optional</span>
+                            </div>
+                            <label class="border-2 border-dashed border-slate-200 hover:border-slate-400 bg-white rounded-xl p-4 text-center cursor-pointer block group transition shadow-sm">
+                                <input type="file" accept="image/*,application/pdf" multiple class="hidden" onchange="updateFileStatus(this, true)">
+                                <span class="text-lg block group-hover:transform group-hover:-translate-y-0.5 transition">📁</span>
+                                <p class="text-xs font-medium text-slate-600 mt-1 file-label">Upload Extra Accreditation Records</p>
+                                <p class="text-[10px] text-slate-400 mt-0.5">ISO, PMP, safety data logs (Multiple select)</p>
+                            </label>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ACTION NAVIGATION CONTROL BOARD -->
+            <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <button type="button" class="w-full sm:w-auto order-2 sm:order-1 px-5 py-2.5 rounded-xl text-sm font-medium text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition text-center">
+                    ← Back to Identity Details
+                </button>
+                <button type="submit" class="w-full sm:w-auto order-1 sm:order-2 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white px-8 py-3 rounded-xl text-sm font-bold transition shadow-md shadow-blue-600/10 text-center">
+                    Submit Registry Vault for Audit →
+                </button>
+            </div>
+
+        </form>
+    </main>
+
+    <!-- INLINE HOOK INTERACTION INTERPRETER -->
+    <script>
+        function updateFileStatus(inputField, isMultiple = false) {
+            const containerLabel = inputField.closest('label');
+            const statusDisplay = containerLabel.querySelector('.file-label');
+            
+            if (inputField.files && inputField.files.length > 0) {
+                // Visual dynamic response state changes
+                containerLabel.classList.remove('border-slate-200', 'bg-white');
+                containerLabel.classList.add('border-emerald-500/50', 'bg-emerald-50/30');
+                
+                if (isMultiple) {
+                    statusDisplay.innerHTML = `<span class="text-emerald-600 font-semibold">✓ Ready (${inputField.files.length} documents attached)</span>`;
+                } else {
+                    const fineName = inputField.files[0].name;
+                    const optimizedName = fineName.length > 25 ? fineName.substring(0, 22) + "..." : fineName;
+                    statusDisplay.innerHTML = `<span class="text-emerald-600 font-semibold">✓ ${optimizedName} attached</span>`;
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
